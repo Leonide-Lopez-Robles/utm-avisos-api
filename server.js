@@ -51,7 +51,11 @@ app.get('/obtenerAvisos', async (req, res) => {
     let query = db.collection('avisos').orderBy('creadoEn', 'desc');
     if (req.query.tipo) query = query.where('tipo', '==', req.query.tipo);
     const snap   = await query.limit(100).get();
-    const avisos = snap.docs.map(d => d.data());
+    
+    const avisos = snap.docs
+      .map(d => d.data())
+      .filter(aviso => aviso.notificacionEnviada === true); 
+
     return res.status(200).json(avisos);
   } catch (err) {
     console.error('[obtenerAvisos]', err);
