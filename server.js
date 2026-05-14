@@ -85,7 +85,14 @@ async function enviarPushATodos({ titulo, descripcion, tipo, avisoId }) {
     topic: 'avisos_utm',
     notification: { title: titulo, body: descripcion },
     data: { tipo, avisoId, click_action: 'FLUTTER_NOTIFICATION_CLICK' },
-    android: { notification: { channelId: 'utm_avisos', priority: 'high', color: '#800000' } },
+    android: { 
+  priority: 'high', 
+  notification: { 
+    channelId: 'utm_avisos', 
+    color: '#800000',
+    defaultSound: true 
+  } 
+},
   };
   const id = await messaging.send(mensaje);
   console.log(`[FCM] Enviado → ${id}`);
